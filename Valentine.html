@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Divyanshi ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#ffb6c1;
+font-family:Arial, sans-serif;
+overflow:hidden;
+}
+
+.wrapper{
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.card{
+background:#fff;
+padding:30px;
+border-radius:22px;
+width:320px;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+h1,h2{
+margin:10px 0;
+}
+
+button{
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:14px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+color:#fff;
+}
+
+#no{
+background:#ccc;
+}
+
+.popup{
+margin-top:12px;
+min-height:22px;
+font-size:14px;
+color:#333;
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+color:red;
+font-size:20px;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-600px);}
+}
+
+/* YES glow */
+.glow{
+font-size:34px;
+color:#ff4d6d;
+animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="song" src="song.mp3"></audio>
+
+<div class="wrapper">
+
+<div class="card" id="card">
+<h1>Divyanshi ❤️</h1>
+<h2>Will you be my Valentine?</h2>
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+</div>
+
+<div class="popup" id="popup"></div>
+
+</div>
+
+<script>
+
+let noSize = 18;
+
+let noLines = [
+"Buggu 🥺?",
+"Why did you say no? 🥺",
+"NOooooo",
+"haan bolo na!!!! 😭",
+"just like Taylor Swift says- Baby say YES 🥰",
+"pakka 😒?",
+"Sochlo zara 🫡",
+"tere me kis baat ka attitude hai?",
+"Huh? Huh? Huh?",
+"Tumhe humare hone wale Lappu ki kasam 🧿🥹🫶",
+"jaldi kar subha panvel nikalna hai 🚍",
+"I love you, Buggu 😭💖",
+"Buggeshwar Maharaj ki sadhbuddhi hazir hoo 📢",
+"Oh Rambha ho ho ho ho 🤘",
+"haye re meri moto 🥺",
+"ab maan bhi jao 🥹",
+"accha chal badi wali Munch khilaunga 🤌",
+"Bugguuuuuuuuuu",
+"Pagal aurat 🎀",
+"banja meri aurat? 😭",
+"you my pumpkin pumpkin, hello honey bunny",
+"thukra ke mera pyaar, meri intekaam dekhegi",
+"accha chal last attempt, Say Yesssss",
+"Baby, Say Yessss 🎵",
+"hihi, smiling? 🥹",
+"why you smiling, Buggu? 🥰🥹",
+"Come here 💖🫂",
+"a nice warm huggyyyyyy 🫂🫂🫂",
+"press Yes? Please 👉👈"
+];
+
+let lineIndex = 0;
+
+document.getElementById("no").onclick = function(){
+noSize -= 1;
+if(noSize < 6) noSize = 6;
+this.style.fontSize = noSize + "px";
+
+document.getElementById("popup").innerText = noLines[lineIndex];
+
+if(lineIndex < noLines.length - 1){
+lineIndex++;
+}
+};
+
+document.getElementById("yes").onclick = function(){
+
+document.getElementById("popup").innerText = "";
+
+/* Play music */
+document.getElementById("song").play();
+
+const card = document.getElementById("card");
+card.style.opacity="0";
+
+setTimeout(()=>{
+card.innerHTML = `<h2 id="type"></h2>`;
+card.style.opacity="1";
+startTyping();
+},400);
+
+};
+
+let yesLines=[
+"Yayyy ❤️",
+"You just made me really happy 🥹",
+"I like you, Divyanshi 💖",
+"Will you be mine this Valentine? 💘"
+];
+
+let i=0,j=0;
+
+function startTyping(){
+let box=document.getElementById("type");
+
+if(i<yesLines.length){
+if(j<yesLines[i].length){
+box.innerHTML+=yesLines[i][j++];
+setTimeout(startTyping,60);
+}else{
+box.innerHTML+="<br><br>";
+i++; j=0;
+setTimeout(startTyping,400);
+}
+}else{
+box.innerHTML+=`<h1 class="glow">❤️ YES ❤️</h1>`;
+}
+}
+
+/* Hearts */
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+}
+setInterval(createHeart,350);
+
+</script>
+
+</body>
+</html>
